@@ -1,0 +1,326 @@
+{
+  "embedding_model": "nomic-embed-text",
+  "ollama_host": "http://localhost:11434",
+  "rrf_k": 60,
+  "covered_question_count": 24,
+  "unsupported_question_count": 5,
+  "retrieval_top1": {
+    "Plain BM25": {
+      "correct": 23,
+      "total": 24,
+      "top1_accuracy_percent": 95.83
+    },
+    "TF-IDF cosine (sparse vectors)": {
+      "correct": 23,
+      "total": 24,
+      "top1_accuracy_percent": 95.83
+    },
+    "Weighted BM25": {
+      "correct": 24,
+      "total": 24,
+      "top1_accuracy_percent": 100.0
+    },
+    "Dense Nomic embeddings": {
+      "correct": 24,
+      "total": 24,
+      "top1_accuracy_percent": 100.0
+    },
+    "Hybrid weighted BM25 + dense (RRF)": {
+      "correct": 24,
+      "total": 24,
+      "top1_accuracy_percent": 100.0
+    }
+  },
+  "production_supported_fact_and_section": {
+    "correct": 24,
+    "total": 24
+  },
+  "production_unsupported_abstention": {
+    "correct": 5,
+    "total": 5
+  },
+  "retrieval_details": [
+    {
+      "question": "How many casual leaves do employees receive each year?",
+      "expected_section": "4.1",
+      "expected_fact": "8",
+      "plain_bm25_top1": "4.1",
+      "tfidf_cosine_top1": "4.1",
+      "weighted_bm25_top1": "4.1",
+      "dense_top1": "4.1",
+      "hybrid_rrf_top1": "4.1"
+    },
+    {
+      "question": "What is the maximum number of casual leave days I can take consecutively?",
+      "expected_section": "4.1",
+      "expected_fact": "3",
+      "plain_bm25_top1": "4.1",
+      "tfidf_cosine_top1": "4.1",
+      "weighted_bm25_top1": "4.1",
+      "dense_top1": "4.1",
+      "hybrid_rrf_top1": "4.1"
+    },
+    {
+      "question": "How many earned leave days do I receive annually?",
+      "expected_section": "4.2",
+      "expected_fact": "18",
+      "plain_bm25_top1": "4.2",
+      "tfidf_cosine_top1": "4.2",
+      "weighted_bm25_top1": "4.2",
+      "dense_top1": "4.2",
+      "hybrid_rrf_top1": "4.2"
+    },
+    {
+      "question": "What is the maximum earned leave balance I can carry into next year?",
+      "expected_section": "4.2",
+      "expected_fact": "35",
+      "plain_bm25_top1": "4.2",
+      "tfidf_cosine_top1": "4.2",
+      "weighted_bm25_top1": "4.2",
+      "dense_top1": "4.2",
+      "hybrid_rrf_top1": "4.2"
+    },
+    {
+      "question": "How many sick leave days are available in a year?",
+      "expected_section": "4.3",
+      "expected_fact": "11",
+      "plain_bm25_top1": "4.3",
+      "tfidf_cosine_top1": "4.3",
+      "weighted_bm25_top1": "4.3",
+      "dense_top1": "4.3",
+      "hybrid_rrf_top1": "4.3"
+    },
+    {
+      "question": "How long is paid maternity leave for the first two children?",
+      "expected_section": "4.4",
+      "expected_fact": "28",
+      "plain_bm25_top1": "4.4",
+      "tfidf_cosine_top1": "4.4",
+      "weighted_bm25_top1": "4.4",
+      "dense_top1": "4.4",
+      "hybrid_rrf_top1": "4.4"
+    },
+    {
+      "question": "How many paid paternity working days are provided?",
+      "expected_section": "4.5",
+      "expected_fact": "5",
+      "plain_bm25_top1": "4.5",
+      "tfidf_cosine_top1": "4.5",
+      "weighted_bm25_top1": "4.5",
+      "dense_top1": "4.5",
+      "hybrid_rrf_top1": "4.5"
+    },
+    {
+      "question": "Can casual leave be combined with earned leave?",
+      "expected_section": "3.3",
+      "expected_fact": "cannot be combined",
+      "plain_bm25_top1": "3.3",
+      "tfidf_cosine_top1": "3.3",
+      "weighted_bm25_top1": "3.3",
+      "dense_top1": "3.3",
+      "hybrid_rrf_top1": "3.3"
+    },
+    {
+      "question": "How many days per week may I work from home?",
+      "expected_section": "5.1",
+      "expected_fact": "2",
+      "plain_bm25_top1": "5.1",
+      "tfidf_cosine_top1": "5.1",
+      "weighted_bm25_top1": "5.1",
+      "dense_top1": "5.1",
+      "hybrid_rrf_top1": "5.1"
+    },
+    {
+      "question": "Can I work remotely on Wednesday?",
+      "expected_section": "5.1",
+      "expected_fact": "Wednesday",
+      "plain_bm25_top1": "5.2",
+      "tfidf_cosine_top1": "5.2",
+      "weighted_bm25_top1": "5.1",
+      "dense_top1": "5.1",
+      "hybrid_rrf_top1": "5.1"
+    },
+    {
+      "question": "What is the monthly home internet allowance?",
+      "expected_section": "5.3",
+      "expected_fact": "1000",
+      "plain_bm25_top1": "5.3",
+      "tfidf_cosine_top1": "5.3",
+      "weighted_bm25_top1": "5.3",
+      "dense_top1": "5.3",
+      "hybrid_rrf_top1": "5.3"
+    },
+    {
+      "question": "Am I allowed to work from outside India?",
+      "expected_section": "5.4",
+      "expected_fact": "not allowed",
+      "plain_bm25_top1": "5.4",
+      "tfidf_cosine_top1": "5.4",
+      "weighted_bm25_top1": "5.4",
+      "dense_top1": "5.4",
+      "hybrid_rrf_top1": "5.4"
+    },
+    {
+      "question": "What is the hotel limit for grade G2 on domestic travel?",
+      "expected_section": "6.2",
+      "expected_fact": "5000",
+      "plain_bm25_top1": "6.2",
+      "tfidf_cosine_top1": "6.2",
+      "weighted_bm25_top1": "6.2",
+      "dense_top1": "6.2",
+      "hybrid_rrf_top1": "6.2"
+    },
+    {
+      "question": "What daily allowance do employees receive on international travel?",
+      "expected_section": "6.3",
+      "expected_fact": "60",
+      "plain_bm25_top1": "6.3",
+      "tfidf_cosine_top1": "6.3",
+      "weighted_bm25_top1": "6.3",
+      "dense_top1": "6.3",
+      "hybrid_rrf_top1": "6.3"
+    },
+    {
+      "question": "How much can I claim per kilometre for using my own car for office work?",
+      "expected_section": "6.5",
+      "expected_fact": "12",
+      "plain_bm25_top1": "6.5",
+      "tfidf_cosine_top1": "6.5",
+      "weighted_bm25_top1": "6.5",
+      "dense_top1": "6.5",
+      "hybrid_rrf_top1": "6.5"
+    },
+    {
+      "question": "How many days do I have to submit an expense claim?",
+      "expected_section": "7.1",
+      "expected_fact": "30",
+      "plain_bm25_top1": "7.1",
+      "tfidf_cosine_top1": "7.1",
+      "weighted_bm25_top1": "7.1",
+      "dense_top1": "7.1",
+      "hybrid_rrf_top1": "7.1"
+    },
+    {
+      "question": "What is the monthly mobile phone allowance?",
+      "expected_section": "7.4",
+      "expected_fact": "800",
+      "plain_bm25_top1": "7.4",
+      "tfidf_cosine_top1": "7.4",
+      "weighted_bm25_top1": "7.4",
+      "dense_top1": "7.4",
+      "hybrid_rrf_top1": "7.4"
+    },
+    {
+      "question": "What is the notice period for a manager?",
+      "expected_section": "8.1",
+      "expected_fact": "90",
+      "plain_bm25_top1": "8.1",
+      "tfidf_cosine_top1": "8.1",
+      "weighted_bm25_top1": "8.1",
+      "dense_top1": "8.1",
+      "hybrid_rrf_top1": "8.1"
+    },
+    {
+      "question": "How much memory does a software engineer get in the company laptop?",
+      "expected_section": "9.1",
+      "expected_fact": "16",
+      "plain_bm25_top1": "9.1",
+      "tfidf_cosine_top1": "9.1",
+      "weighted_bm25_top1": "9.1",
+      "dense_top1": "9.1",
+      "hybrid_rrf_top1": "9.1"
+    },
+    {
+      "question": "After how many years is a laptop normally replaced?",
+      "expected_section": "9.2",
+      "expected_fact": "4",
+      "plain_bm25_top1": "9.2",
+      "tfidf_cosine_top1": "9.2",
+      "weighted_bm25_top1": "9.2",
+      "dense_top1": "9.2",
+      "hybrid_rrf_top1": "9.2"
+    },
+    {
+      "question": "What is the annual sum insured under the parents' insurance policy?",
+      "expected_section": "11.2",
+      "expected_fact": "200000",
+      "plain_bm25_top1": "11.2",
+      "tfidf_cosine_top1": "11.2",
+      "weighted_bm25_top1": "11.2",
+      "dense_top1": "11.2",
+      "hybrid_rrf_top1": "11.2"
+    },
+    {
+      "question": "How many months is the probation period?",
+      "expected_section": "13.1",
+      "expected_fact": "6",
+      "plain_bm25_top1": "13.1",
+      "tfidf_cosine_top1": "13.1",
+      "weighted_bm25_top1": "13.1",
+      "dense_top1": "13.1",
+      "hybrid_rrf_top1": "13.1"
+    },
+    {
+      "question": "How many learning hours should an employee complete each calendar year?",
+      "expected_section": "18.1",
+      "expected_fact": "32",
+      "plain_bm25_top1": "18.1",
+      "tfidf_cosine_top1": "18.1",
+      "weighted_bm25_top1": "18.1",
+      "dense_top1": "18.1",
+      "hybrid_rrf_top1": "18.1"
+    },
+    {
+      "question": "What is the monthly deputation allowance for a long client-site posting?",
+      "expected_section": "21.1",
+      "expected_fact": "8000",
+      "plain_bm25_top1": "21.1",
+      "tfidf_cosine_top1": "21.1",
+      "weighted_bm25_top1": "21.1",
+      "dense_top1": "21.1",
+      "hybrid_rrf_top1": "21.1"
+    }
+  ],
+  "unsupported_details": [
+    {
+      "question": "Does the company provide a free bus from the railway station?",
+      "expected_section": null,
+      "expected_answer": "Please ask HR",
+      "actual_section": null,
+      "actual_answer": "The handbook does not cover this. Please ask HR.",
+      "correct_abstention": true
+    },
+    {
+      "question": "Can the company reimburse my gym membership?",
+      "expected_section": null,
+      "expected_answer": "Please ask HR",
+      "actual_section": null,
+      "actual_answer": "The handbook does not cover this. Please ask HR.",
+      "correct_abstention": true
+    },
+    {
+      "question": "Does Tarangini provide a pet insurance benefit?",
+      "expected_section": null,
+      "expected_answer": "Please ask HR",
+      "actual_section": null,
+      "actual_answer": "The handbook does not cover this. Please ask HR.",
+      "correct_abstention": true
+    },
+    {
+      "question": "Does the company provide lunch vouchers?",
+      "expected_section": null,
+      "expected_answer": "Please ask HR",
+      "actual_section": null,
+      "actual_answer": "The handbook does not cover this. Please ask HR.",
+      "correct_abstention": true
+    },
+    {
+      "question": "Can employees get a salary increment after six months?",
+      "expected_section": null,
+      "expected_answer": "Please ask HR",
+      "actual_section": null,
+      "actual_answer": "The handbook does not cover this. Please ask HR.",
+      "correct_abstention": true
+    }
+  ]
+}

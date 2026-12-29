@@ -1,0 +1,176 @@
+[
+  {
+    "question": "How many casual leaves do employees receive each year?",
+    "expected_section": "4.1",
+    "expected_fact": "8",
+    "covered": true
+  },
+  {
+    "question": "What is the maximum number of casual leave days I can take consecutively?",
+    "expected_section": "4.1",
+    "expected_fact": "3",
+    "covered": true
+  },
+  {
+    "question": "How many earned leave days do I receive annually?",
+    "expected_section": "4.2",
+    "expected_fact": "18",
+    "covered": true
+  },
+  {
+    "question": "What is the maximum earned leave balance I can carry into next year?",
+    "expected_section": "4.2",
+    "expected_fact": "35",
+    "covered": true
+  },
+  {
+    "question": "How many sick leave days are available in a year?",
+    "expected_section": "4.3",
+    "expected_fact": "11",
+    "covered": true
+  },
+  {
+    "question": "How long is paid maternity leave for the first two children?",
+    "expected_section": "4.4",
+    "expected_fact": "28",
+    "covered": true
+  },
+  {
+    "question": "How many paid paternity working days are provided?",
+    "expected_section": "4.5",
+    "expected_fact": "5",
+    "covered": true
+  },
+  {
+    "question": "Can casual leave be combined with earned leave?",
+    "expected_section": "3.3",
+    "expected_fact": "cannot be combined",
+    "covered": true
+  },
+  {
+    "question": "How many days per week may I work from home?",
+    "expected_section": "5.1",
+    "expected_fact": "2",
+    "covered": true
+  },
+  {
+    "question": "Can I work remotely on Wednesday?",
+    "expected_section": "5.1",
+    "expected_fact": "Wednesday",
+    "covered": true
+  },
+  {
+    "question": "What is the monthly home internet allowance?",
+    "expected_section": "5.3",
+    "expected_fact": "1000",
+    "covered": true
+  },
+  {
+    "question": "Am I allowed to work from outside India?",
+    "expected_section": "5.4",
+    "expected_fact": "not allowed",
+    "covered": true
+  },
+  {
+    "question": "What is the hotel limit for grade G2 on domestic travel?",
+    "expected_section": "6.2",
+    "expected_fact": "5000",
+    "covered": true
+  },
+  {
+    "question": "What daily allowance do employees receive on international travel?",
+    "expected_section": "6.3",
+    "expected_fact": "60",
+    "covered": true
+  },
+  {
+    "question": "How much can I claim per kilometre for using my own car for office work?",
+    "expected_section": "6.5",
+    "expected_fact": "12",
+    "covered": true
+  },
+  {
+    "question": "How many days do I have to submit an expense claim?",
+    "expected_section": "7.1",
+    "expected_fact": "30",
+    "covered": true
+  },
+  {
+    "question": "What is the monthly mobile phone allowance?",
+    "expected_section": "7.4",
+    "expected_fact": "800",
+    "covered": true
+  },
+  {
+    "question": "What is the notice period for a manager?",
+    "expected_section": "8.1",
+    "expected_fact": "90",
+    "covered": true
+  },
+  {
+    "question": "How much memory does a software engineer get in the company laptop?",
+    "expected_section": "9.1",
+    "expected_fact": "16",
+    "covered": true
+  },
+  {
+    "question": "After how many years is a laptop normally replaced?",
+    "expected_section": "9.2",
+    "expected_fact": "4",
+    "covered": true
+  },
+  {
+    "question": "What is the annual sum insured under the parents' insurance policy?",
+    "expected_section": "11.2",
+    "expected_fact": "200000",
+    "covered": true
+  },
+  {
+    "question": "How many months is the probation period?",
+    "expected_section": "13.1",
+    "expected_fact": "6",
+    "covered": true
+  },
+  {
+    "question": "How many learning hours should an employee complete each calendar year?",
+    "expected_section": "18.1",
+    "expected_fact": "32",
+    "covered": true
+  },
+  {
+    "question": "What is the monthly deputation allowance for a long client-site posting?",
+    "expected_section": "21.1",
+    "expected_fact": "8000",
+    "covered": true
+  },
+  {
+    "question": "Does the company provide a free bus from the railway station?",
+    "expected_section": null,
+    "expected_answer": "Please ask HR",
+    "covered": false
+  },
+  {
+    "question": "Can the company reimburse my gym membership?",
+    "expected_section": null,
+    "expected_answer": "Please ask HR",
+    "covered": false
+  },
+  {
+    "question": "Does Tarangini provide a pet insurance benefit?",
+    "expected_section": null,
+    "expected_answer": "Please ask HR",
+    "covered": false
+  },
+  {
+    "question": "Does the company provide lunch vouchers?",
+    "expected_section": null,
+    "expected_answer": "Please ask HR",
+    "covered": false
+  },
+  {
+    "question": "Can employees get a salary increment after six months?",
+    "expected_section": null,
+    "expected_answer": "Please ask HR",
+    "covered": false
+  }
+]

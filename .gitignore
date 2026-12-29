@@ -1,0 +1,26 @@
+# Generated candidate data (must not be committed)
+data/handbook.md
+data/sample_qa.json
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest cache
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
