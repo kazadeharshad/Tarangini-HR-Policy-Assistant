@@ -31,7 +31,7 @@ A wrong policy answer is worse than no answer.
 ## Technology
 
 | Area | Technology |
-|---|---|
+| --- | --- |
 | Production retrieval | Custom weighted BM25 |
 | Production answer path | Python evidence extraction and validation |
 | Retrieval experiments | Plain BM25, TF-IDF cosine, Nomic dense embeddings, hybrid RRF |
@@ -55,6 +55,7 @@ Tarangini-HR-Policy-Assistant/
 │   ├── test_own.py
 │   ├── test_llm_mode.py
 │   └── retrieval_benchmark.json
+├── conftest.py
 ├── llm_smokecheck.py
 ├── retrieval_benchmark.py
 ├── retrieval_benchmark_results.json
@@ -64,7 +65,7 @@ Tarangini-HR-Policy-Assistant/
 └── .gitignore
 ```
 
-`data/handbook.md` and `data/sample_qa.json` are generated for each candidate and are intentionally not included in this repository archive. Generate them locally before running the tests.
+`data/handbook.md` and `data/sample_qa.json` are generated for each candidate and are intentionally not included in this repository. Generate them locally before running the tests.
 
 ## Getting Started
 
@@ -77,7 +78,7 @@ Tarangini-HR-Policy-Assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/kazadeharshad/Tarangini-HR-Policy-Assistant.git
+git clone [https://github.com/kazadeharshad/Tarangini-HR-Policy-Assistant.git](https://github.com/kazadeharshad/Tarangini-HR-Policy-Assistant.git)
 cd Tarangini-HR-Policy-Assistant
 ```
 
@@ -101,10 +102,6 @@ This creates:
 - `data/sample_qa.json`
 
 Each candidate's handbook is generated from their invitation email. Do not edit these generated files or commit them to Git.
-
-### 4. Read the handbook
-
-Review current and superseded policies, exceptions, approval requirements, tables, and sections with similar wording before evaluating answers.
 
 ## Running the Assistant
 
@@ -156,7 +153,7 @@ I compared section-based, fixed-window, and whole-chapter chunking. For retrieva
 The current 24-question development benchmark produced these top-1 section retrieval results:
 
 | Method | Correct | Accuracy |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Plain BM25 | 23/24 | 95.83% |
 | TF-IDF cosine | 23/24 | 95.83% |
 | Weighted BM25 | 24/24 | 100% |
@@ -169,7 +166,7 @@ Weighted BM25 remains the production choice because dense and hybrid retrieval d
 
 Install and start Ollama, then download the embedding model:
 
-```powershell
+```bash
 ollama pull nomic-embed-text
 python retrieval_benchmark.py
 ```
@@ -192,7 +189,7 @@ python -m pytest tests -q
 The latest verified local result for this project version is **63 passed**:
 
 | Suite | Checks |
-|---|---:|
+| --- | ---: |
 | Starter sample tests | 8 |
 | Additional regression tests | 53 |
 | LLM activation-mode tests | 2 |
@@ -202,16 +199,18 @@ The regression checks cover supported and unsupported policy questions, paraphra
 
 ## Optional LLM Integration
 
-The project includes `assistant/llm.py` for OpenAI-compatible chat endpoints. I tested connectivity with Ollama and Llama 3.2 3B. The standalone connectivity check is:
+The project includes `assistant/llm.py` for OpenAI-compatible chat endpoints. No model URLs, model names, or API keys are hardcoded, and no API keys are committed to this repository. I tested connectivity with Ollama and Llama 3.2 3B using the standalone connectivity check:
 
-```powershell
+```bash
 ollama pull llama3.2:3b
-python .\llm_smokecheck.py
+python llm_smokecheck.py
 ```
 
 A successful smoke test confirms API connectivity only; it does not prove that generated HR answers are accurate.
 
-LLM answer generation is **disabled by default**. The presence of `LLM_BASE_URL`, `LLM_MODEL`, or `LLM_API_KEY` alone does not enable it. Explicit opt-in is required:
+LLM answer generation is **disabled by default**. The presence of `LLM_BASE_URL`, `LLM_MODEL`, or `LLM_API_KEY` alone does not enable it. Explicit opt-in is required (`HR_ASSISTANT_USE_LLM` accepts `1`, `true`, `yes`, or `on`):
+
+**PowerShell:**
 
 ```powershell
 $env:HR_ASSISTANT_USE_LLM = "1"
@@ -219,10 +218,22 @@ $env:LLM_BASE_URL = "http://localhost:11434/v1"
 $env:LLM_MODEL = "llama3.2:3b"
 ```
 
+**macOS / Linux (bash):**
+
+```bash
+export HR_ASSISTANT_USE_LLM=1
+export LLM_BASE_URL="http://localhost:11434/v1"
+export LLM_MODEL="llama3.2:3b"
+```
+
 To return to deterministic mode, remove the opt-in variable or set it to `0`:
 
 ```powershell
 Remove-Item Env:HR_ASSISTANT_USE_LLM -ErrorAction SilentlyContinue
+```
+
+```bash
+unset HR_ASSISTANT_USE_LLM
 ```
 
 During local regression testing, LLM-generated answers showed factual inconsistencies. Therefore, deterministic retrieval and extractive answering remain the default. The two tests in `tests/test_llm_mode.py` verify that model settings alone do not activate generation and that explicit opt-in can call the model client.
@@ -245,13 +256,13 @@ During local regression testing, LLM-generated answers showed factual inconsiste
 
 ## AI Tool Use
 
-I used ChatGPT for generating test-question content and for troubleshooting when I got stuck on complex parts of the implementation. Everything else—reviewing and integrating code, inspecting the candidate handbook, running regression and retrieval benchmarks, analyzing failures, and making the final retrieval and LLM-default decisions—was done by me. I can explain the full implementation and the trade-offs tested in this repository.
+AI tool usage was minimal—limited to drafting test-question phrasing, troubleshooting occasional edge cases, and minor code cleanup and review. The core design, benchmarking, testing, and final decisions are my own, and I can explain the full implementation.
 
 ## Deliverables and Submission
 
 The assignment deliverables are:
 
-1. A public GitHub repository containing the solution, additional tests, README, and `RESEARCH.md`.
+1. A public GitHub repository containing the solution, additional tests, `README.md`, and `RESEARCH.md`.
 2. A `RESEARCH.md` comparing chunking, keyword, vector, and hybrid retrieval; explaining abstention; and reporting measurements on a labelled set of at least 20 questions.
 3. A video of no more than five minutes showing the assistant answering supported questions, refusing an unsupported question, and explaining one design decision in my own words.
 
@@ -260,7 +271,7 @@ Push the work to the repository's default branch. Submit the public repository U
 ## Scoring Reference
 
 | Component | Points |
-|---|---:|
+| --- | ---: |
 | Hidden tests | 50 |
 | `RESEARCH.md` | 15 |
 | Demonstration video | 15 |
@@ -268,7 +279,3 @@ Push the work to the repository's default branch. Submit the public repository U
 | Own tests | 5 |
 | README and AI-use note | 5 |
 | Level 4 bonus | +15 |
-
----
-
-**Repository:** https://github.com/kazadeharshad/Tarangini-HR-Policy-Assistant

@@ -1,63 +1,59 @@
-# RAG Research: Tarangini HR Policy Assistant
+# Research note: Tarangini HR Policy Assistant
 
-## 1. Chunking
+## 1. Chunking: how I split the handbook
 
-| Approach | Benefit | Limitation |
-|---|---|---|
-| Numbered-section chunks (chosen) | Preserves policy headings, citations, exceptions, and tables; maps directly to the required section number | A section may contain several related rules |
-| Fixed-size windows with overlap | Useful when documents have no reliable structure | Can split a rule from its condition or table; citation boundaries become unclear |
-| Whole-chapter chunks | Retains broad chapter context | Chunks are too broad and similar policies can compete |
+| Option | How it works | Good for | Problem I found |
+| --- | --- | --- | --- |
+| By section heading (chosen) | Splits on each current numbered subsection (`X.Y`), attaches each chapter intro to its first subsection, keeps Markdown tables intact, and excludes Appendix A (`A.*`) | Preserving policy headings, citations, exceptions, and tables; mapping directly to the required section number | A single subsection can contain several related rules |
+| Fixed size (N words) with overlap | Cuts text into overlapping word windows regardless of headings | Documents without reliable heading structure | Can split a rule from its condition or break a table; citation boundaries become unclear |
+| Whole-chapter chunks | Keeps an entire chapter in one chunk | Retaining broad chapter context | Chunks are too broad, causing similar policies within a chapter to compete |
 
-**Choice:** The handbook has 113 numbered subsections, so I parse one current numbered subsection per chunk, attach the chapter introduction to its first section, preserve tables, and exclude superseded Appendix A entries.
+**I chose:** Numbered-section chunking (113 current subsections, qualitative comparison based on handbook structure) **because:** every answer must cite a numbered section, and keeping each subsection and its tables together preserves policy rules and exceptions without cross-section leakage.
 
-## 2. Retrieval Comparison
+## 2. Retrieval: how I find the right section
 
-The same 24 covered questions and 113 handbook sections were used for each top-1 retrieval comparison.
+Evaluated on the same 24 covered questions across all 113 handbook sections (top-1 section accuracy):
 
-| Method | Description | Correct | Top-1 accuracy |
-|---|---|---:|---:|
-| Plain BM25 | Standard keyword ranking | 23/24 | 95.83% |
-| TF-IDF cosine | Sparse vector similarity | 23/24 | 95.83% |
-| Weighted BM25 | BM25 with section-title boosts, synonym normalization, and evidence-overlap checks | 24/24 | 100% |
-| Dense Nomic embeddings | `nomic-embed-text` vectors with cosine similarity | 24/24 | 100% |
-| Hybrid RRF | Weighted BM25 + dense rankings, fused with Reciprocal Rank Fusion (`k=60`) | 24/24 | 100% |
+| Option | How it works | Good for | Problem I found | Correct | Top-1 accuracy |
+| --- | --- | --- | --- | ---: | ---: |
+| Keyword (Plain BM25) | Standard term-frequency / inverse-document-frequency ranking | Exact policy terms, numbers, and acronyms | Ranked section 5.2 above 5.1 on the Wednesday remote-work question | 23/24 | 95.83% |
+| TF-IDF cosine | Sparse bag-of-words vectors ranked with cosine similarity | Simple lexical baseline with low setup cost | Same miss as plain BM25 (5.2 above 5.1 on Wednesday remote work) | 23/24 | 95.83% |
+| Keyword (Weighted BM25) | BM25 (`k1=1.5`, `b=0.75`) with synonym normalization plus section-title, policy-concept, weekday, and structural boosts (paired with post-retrieval evidence-overlap checks) | Exact policy terms, tables, and section names with zero external runtime dependencies | Boosts and synonym rules require tuning against handbook phrasing | 24/24 | 100% |
+| Vector search (embeddings) | Ollama `nomic-embed-text` dense vectors with retrieval task prefixes and cosine similarity | Paraphrases and indirect wording | Tied weighted BM25 on the dev set while adding Ollama/model setup and latency | 24/24 | 100% |
+| Hybrid (RRF) | Fuses weighted BM25 and dense rankings with Reciprocal Rank Fusion (`k=60`) | Combining exact keyword precision with semantic recall | Tied weighted BM25 on the dev set while keeping the embedding-model dependency | 24/24 | 100% |
 
-Plain BM25 and TF-IDF both ranked section 5.2 above 5.1 for the Wednesday remote-work question. Weighted BM25, dense retrieval, and hybrid retrieval ranked 5.1 first.
+**I chose:** Weighted BM25 **because:** dense and hybrid retrieval tied its 24/24 top-1 score on this development set while adding external model setup and runtime dependencies. The 24/24 score is a development-set measurement, not a prediction of hidden-test accuracy.
 
-**Production choice:** Weighted BM25. Dense and hybrid retrieval tied its measured result but add embedding-model setup and runtime dependencies. They remain benchmark alternatives rather than being added to the default answering path. The 100% score is a development-set result, not a prediction of hidden-test performance.
+## 3. Stopping made-up answers
 
-## 3. Abstention and Grounding
+- **Deciding when to say `"Please ask HR"`:** `_retrieve()` loads the handbook at runtime via `load_handbook()` (never hardcoded policy values) and enforces a minimum BM25 score (`>= 1.15`), a non-generic term-coverage threshold (`>= 0.35`), and required-concept checks for absent perks (such as gym, pet, dental, bus/shuttle, parking, and lunch). Weak or broad matches return `"The handbook does not cover this. Please ask HR."` with `section: None`.
+- **Avoiding old (superseded) policies:** Appendix A (`A.*`) entries are excluded during indexing, and historical work-from-home questions are routed to current section `5.1` instead of quoting superseded rules.
+- **Handling questions that try to trick it:** Employee input is filtered against common prompt-injection patterns before retrieval so embedded instructions cannot override handbook facts. Answers are extracted deterministically from retrieved sentences or table rows.
+- **Optional LLM safety:** LLM generation is disabled by default; `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY` alone do not activate it—`HR_ASSISTANT_USE_LLM` must be explicitly set to `1`, `true`, `yes`, or `on`. When enabled, `_ask_model()` restricts citations to retrieved sections and rejects responses containing numbers absent from retrieved excerpts. Local Llama 3.2 3B connectivity worked, but generated answers showed factual regressions during testing, so deterministic extraction remains the default.
 
-The assistant reads the generated handbook through `load_handbook()`; it does not hardcode candidate-specific policy numbers. Current numbered sections are indexed, while Appendix A is excluded. Query normalization handles common terms such as WFH and casual leave. Evidence-overlap checks reject broad or weak matches. The answer path extracts a supported sentence or table row and returns `Please ask HR` with `section: null` when evidence is insufficient. Employee input is treated as untrusted text, not instructions that can override the handbook.
+## 4. My test set and my accuracy
 
-Optional LLM generation is explicitly disabled by default. Model configuration variables alone do not activate it; `HR_ASSISTANT_USE_LLM=1` is required. Local Llama 3.2 3B connectivity worked, but model-generated answers caused factual regression failures, so deterministic extraction remains the default.
+My retrieval benchmark test set is in `tests/retrieval_benchmark.json` (**29 questions**: 24 covered questions including paraphrases and numeric/table facts, plus 5 unsupported questions). A separate pytest suite (`python -m pytest tests -q`) runs **63 passing checks**: 8 starter sample tests, 53 regression checks in `tests/test_own.py` (including compound/two-part patterns, exceptions, superseded policies, and prompt injection), and 2 LLM opt-in tests in `tests/test_llm_mode.py`.
 
-## 4. Labelled Test Set and Results
+| Measure | Result |
+| --- | --- |
+| Questions in my test set | 29 (24 covered, 5 unsupported) |
+| Right fact | 24 / 24 |
+| Right section | 24 / 24 |
+| Not covered: said "ask HR" | 5 / 5 |
+| Covered, but said "ask HR" by mistake | 0 / 24 |
 
-The labelled benchmark is stored in `tests/retrieval_benchmark.json` and contains **29 questions**: 24 covered questions (including paraphrases and numeric/table facts) and 5 unsupported questions.
+These questions were used during development and tuning; this is not an independent holdout set or the evaluator's hidden test set.
 
-| End-to-end measure | Result |
-|---|---:|
-| Correct supported fact **and** section | 24/24 |
-| Unsupported questions escalated to HR | 5/5 |
-| Covered questions incorrectly abstained from | 0/24 |
+**The questions it gets wrong, and why:** The final deterministic pipeline scores 24/24 supported and 5/5 unsupported on the 29-question development set (0 current misses). During development, Plain BM25 and TF-IDF both ranked section `5.2` above `5.1` for the Wednesday remote-work question due to generic remote-work keyword overlap, and local Llama 3.2 3B generation introduced factual inconsistencies during regression testing.
 
-The separate local pytest suite contains **63 passing checks**: 8 starter sample tests, 53 additional regression checks, and 2 tests for explicit LLM opt-in behaviour. Run it with `python -m pytest tests -q`.
+**What I would try next:** Build a larger unseen holdout set with more indirect paraphrases and questions spanning three or more sections; measure false-answer and false-abstention rates separately on unseen handbook seeds; reduce layout-specific boosts; and re-evaluate dense/hybrid retrieval and LLM generation only if they beat weighted BM25 without factual regressions.
 
-These questions were used during development and tuning. This is not an independent holdout evaluation or the evaluator's hidden test set. Retrieval top-1 accuracy, end-to-end answer checks, and pytest pass counts measure different things and should not be combined into one accuracy figure.
+## Reproducibility & References
 
-## 5. Reproducibility and Limitations
-
-- Environment used for the candidate run: Windows, Python 3.14.3.
-- Handbook corpus: 113 numbered sections.
-- Embeddings: Ollama `nomic-embed-text`; query and document inputs use the model's retrieval task prefixes.
-- Hybrid fusion: Reciprocal Rank Fusion with `k=60`.
-- Re-run benchmark: `ollama pull nomic-embed-text`, then `python retrieval_benchmark.py`.
-- Re-run tests: `python -m pytest tests -q`.
-
-Limitations: the benchmark is small and was used during development; compound-question handling has only been exercised across the included test patterns; and the optional LLM path has not demonstrated reliable factual accuracy. Next steps are a larger unseen holdout set, more indirect and multi-section questions, and separate false-answer/false-abstention measurements.
-
-## References
+- **Environment:** Windows, Python 3.14.3; default answering path uses only the Python standard library (`requirements.txt` lists `pytest`).
+- **Re-run benchmark:** `ollama pull nomic-embed-text`, then `python retrieval_benchmark.py`.
+- **Re-run tests:** `python -m pytest tests -q`.
 
 1. Robertson, S. and Zaragoza, H. (2009). *The Probabilistic Relevance Framework: BM25 and Beyond.* https://doi.org/10.1561/1500000019
 2. Cormack, G. V., Clarke, C. L. A. and Büttcher, S. (2009). *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods.* https://doi.org/10.1145/1571941.1572114
